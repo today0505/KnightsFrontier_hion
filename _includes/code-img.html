@@ -1,0 +1,9 @@
+{%- comment -%}
+  [제출한 코드] 링크 → 클릭 시 이미지 팝업 (여러 장은 쉼표로 구분)
+  사용법: {% include code-img.html label="정올2306_개선코드" imgs="jungol2306_improved_1.png,jungol2306_improved_2.png" %}
+  이미지 위치: /assets/img/time-complexity/
+{%- endcomment -%}
+{%- assign base = include.dir | default: "/assets/img/time-complexity/" -%}
+{%- assign list = include.imgs | split: "," -%}
+{%- capture urls -%}{%- for f in list -%}{{ base | append: f | strip | relative_url }}{%- unless forloop.last -%}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+<a class="code-img-link" href="{{ base | append: list.first | relative_url }}" data-imgs="{{ urls }}" data-title="{{ include.label }}">[제출한 코드] {{ include.label }}</a>
